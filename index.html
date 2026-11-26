@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapiry | Loja</title>
+<meta name="description" content="Camisetas da Tapiry, de Cruzeiro do Sul, Acre. Escolha os tamanhos, monte a sacola e envie o pedido pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <h1 class="marca"><small>Pronta entrega · Cruzeiro do Sul, Acre</small>Tapiry</h1>
+    <p class="chamada">Escolha os tamanhos, monte a sacola e envie o pedido pelo WhatsApp. A gente confirma a disponibilidade e combina o pagamento por lá.</p>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="largura filtros">
+    <div class="grupo" id="filtro-colecao" role="group" aria-label="Coleção"><span>Coleção</span></div>
+    <div class="grupo" id="filtro-modelagem" role="group" aria-label="Modelagem"><span>Modelagem</span></div>
+    <label class="grupo"><span>Tamanho</span><select id="filtro-tamanho"><option value="">Todos</option></select></label>
+    <input type="search" id="busca" placeholder="Buscar estampa ou cor" aria-label="Buscar estampa ou cor">
+  </div>
+</div>
+
+<main>
+  <div class="largura">
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+    <div id="vitrine"></div>
+    <p class="vazio" id="sem-resultado" hidden>Nenhuma camiseta com esses filtros. Tente outro tamanho ou limpe a busca.</p>
+    <p class="vazio" id="falha" hidden>Não foi possível carregar o catálogo agora. Atualize a página em instantes.</p>
+  </div>
+</main>
+
+<button class="abre-sacola" id="abre-sacola" type="button" aria-controls="sacola" aria-expanded="false" hidden>
+  <span class="abre-sacola-rotulo">Sacola</span>
+  <span class="abre-sacola-qtd" id="sacola-qtd">0</span>
+  <span class="abre-sacola-total" id="sacola-total-botao"></span>
+</button>
+
+<div class="fundo" id="fundo" hidden></div>
+<aside class="sacola" id="sacola" aria-labelledby="sacola-titulo" hidden>
+  <div class="sacola-topo">
+    <h2 id="sacola-titulo">Sua sacola</h2>
+    <button class="fecha" id="fecha-sacola" type="button" aria-label="Fechar a sacola">Fechar</button>
+  </div>
+  <ul class="itens" id="itens"></ul>
+  <p class="vazio" id="sacola-vazia">Sua sacola está vazia. Toque em um tamanho para adicionar.</p>
+  <form class="pedido" id="pedido" novalidate>
+    <div class="total"><span>Total das peças</span><b id="sacola-total">R$ 0,00</b></div>
+    <label class="campo"><span>Seu nome</span><input type="text" id="nome" autocomplete="name" maxlength="80"></label>
+    <fieldset class="campo">
+      <legend>Como você recebe</legend>
+      <label class="opcao"><input type="radio" name="entrega" value="Retiro em Cruzeiro do Sul" checked> Retiro em Cruzeiro do Sul</label>
+      <label class="opcao"><input type="radio" name="entrega" value="Preciso de entrega ou envio"> Preciso de entrega ou envio</label>
+    </fieldset>
+    <label class="campo"><span>Observação (opcional)</span><textarea id="obs" rows="2" maxlength="300"></textarea></label>
+    <a class="enviar" id="enviar" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+    <p class="aviso" id="aviso-envio"></p>
+  </form>
+</aside>
+
+<footer class="rodape">
+  <div class="largura rodape-linhas">
+    <p id="rodape-entrega"></p>
+    <p>As fotos são ilustrativas, feitas na cor de cada peça. O pedido só é fechado depois da confirmação pelo WhatsApp.</p>
+    <p id="rodape-empresa"></p>
+    <p id="rodape-data"></p>
+  </div>
+</footer>
+
+<div class="recado" id="recado" role="status" aria-live="polite" hidden></div>
+
+<script src="dados.js"></script>
+<script src="loja.js"></script>
+</body>
+</html>
